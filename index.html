@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>급식부대 기지마을</title>
+    <meta name="description" content="댓글로 만든 기지를 구경하고 직접 쏴 보는 마을" />
+    <meta property="og:title" content="급식부대 기지마을" />
+    <meta property="og:description" content="댓글로 만든 기지를 구경하고 직접 쏴 보는 마을" />
+    <meta property="og:image" content="https://scaryhamster148.github.io/geupsik/og.jpg" />
+    <script type="module" crossorigin src="./assets/index-DpaDQzG_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-UmntuXaw.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="left">
+        <button id="home" type="button"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 0h1v11H2zM3 1h6v1h1v3H9v1H3zM0 10h6v1H0z"/></svg><span>내 기지</span></button>
+      </div>
+      <div id="card" hidden></div>
+      <div id="clock"></div>
+      <button id="sound" type="button" aria-label="소리 끄기"><svg viewBox="0 0 12 11" aria-hidden="true"><path d="M0 4h2v3H0zM2 3h1v5H2zM3 2h1v7H3zM4 1h1v9H4z"/><path class="on" d="M7 4h1v3H7zM9 2h1v1H9zM10 3h1v5h-1zM9 8h1v1H9z"/><path class="off" d="M7 3h1v1H7zM8 4h1v1H8zM9 5h1v1H9zM10 6h1v1h-1zM11 7h1v1h-1zM11 3h1v1h-1zM10 4h1v1h-1zM8 6h1v1H8zM7 7h1v1H7z"/></svg></button>
+    </div>
+    <div id="act"><button id="snap" type="button" hidden><svg viewBox="0 0 11 11" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h5v1h1v1h2v7H0V3h2V2h1zM4 4v1H3v3h1v1h3V8h1V5H7V4zM5 5h1v1h1v1H6v1H5V7H4V6h1z"/></svg><span>사진</span></button><button id="off" type="button" hidden><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM1 10h9v1H1z"/></svg><span>내리기</span></button><button id="blast" type="button" hidden><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5 0h1v2H5zM2 2h1v1H2zM8 2h1v1H8zM4 3h3v1h1v3H7v1H4V7H3V4h1zM0 5h2v1H0zM9 5h2v1H9zM2 8h1v1H2zM8 8h1v1H8zM5 9h1v2H5z"/></svg><span>기지 발사</span></button><button id="fire" type="button" hidden><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5 0h1v3H5zM5 8h1v3H5zM0 5h3v1H0zM8 5h3v1H8zM3 2h5v1H3zM3 8h5v1H3zM2 3h1v5H2zM8 3h1v5H8zM5 5h1v1H5z"/></svg><span>발사</span></button></div>
+    <div id="toast"></div>
+    <div id="count" aria-live="assertive"></div>
+    <nav id="dock" hidden aria-label="기지 목록">
+      <button id="open" type="button" aria-label="기지 찾기"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M3 0h4v1H3zM2 1h1v1H2zM7 1h1v1H7zM1 2h1v5H1zM8 2h1v5H8zM2 7h1v1H2zM7 7h1v1H7zM3 8h4v1H3zM8 8h1v1H8zM9 9h1v1H9zM10 10h1v1h-1z"/></svg><span>찾기</span></button>
+      <div id="strip" class="row"></div>
+    </nav>
+    <form id="start" autocomplete="off">
+      <h1>급식부대 <b>기지마을</b></h1>
+      <p>캐릭터를 고르면 그 기지로 갈 수 있어요</p>
+      <button id="seek" class="seek" type="button"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M3 0h4v1H3zM2 1h1v1H2zM7 1h1v1H7zM1 2h1v5H1zM8 2h1v5H8zM2 7h1v1H2zM7 7h1v1H7zM3 8h4v1H3zM8 8h1v1H8zM9 9h1v1H9zM10 10h1v1h-1z"/></svg><span>캐릭터 찾기</span><i></i></button>
+      <div id="picks" class="row"></div>
+      <div class="enter">
+        <input id="nick" maxlength="8" placeholder="닉네임 (실명 금지)" aria-label="닉네임" />
+        <button type="submit">들어가기</button>
+      </div>
+    </form>
+    <div id="shade" hidden></div>
+    <section id="list" hidden role="dialog" aria-modal="true" aria-labelledby="what">
+      <header><h2 id="what"></h2><button id="close" type="button" aria-label="닫기"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1h2v1h1v1h1v1h1V3h1V2h1V1h2v2H9v1H8v1H7v1h1v1h1v1h1v2H8V9H7V8H6V7H5v1H4v1H3v1H1V8h1V7h1V6h1V5H3V4H2V3H1z"/></svg></button></header>
+      <label class="seek"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M3 0h4v1H3zM2 1h1v1H2zM7 1h1v1H7zM1 2h1v5H1zM8 2h1v5H8zM2 7h1v1H2zM7 7h1v1H7zM3 8h4v1H3zM8 8h1v1H8zM9 9h1v1H9zM10 10h1v1h-1z"/></svg><input id="find" type="search" placeholder="이름, 총, 기지로 찾기" maxlength="20" autocomplete="off" enterkeyhint="search" aria-label="찾기" /></label>
+      <div id="sorts"></div>
+      <div id="cards"></div>
+    </section>
+    <section id="photo" hidden role="dialog" aria-modal="true" aria-label="기지 사진">
+      <button id="shut" type="button" aria-label="닫기"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1h2v1h1v1h1v1h1V3h1V2h1V1h2v2H9v1H8v1H7v1h1v1h1v1h1v2H8V9H7V8H6V7H5v1H4v1H3v1H1V8h1V7h1V6h1V5H3V4H2V3H1z"/></svg></button>
+      <img id="pic" alt="기지 사진" />
+      <div class="enter"><button id="send" type="button">공유하기</button><button id="save" type="button">사진 저장하기</button></div>
+      <p id="tip" role="status"></p>
+    </section>
+    <div id="flash"></div>
+  </body>
+</html>
